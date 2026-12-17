@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — HARDMODE</title>
+  <meta name="description" content="Личный кабинет HARDMODE: активные брони, история посещений, бонусы и настройки аккаунта.">
+  <link rel="icon" href="assets/логотип.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/account.css">
+  <script>
+    (function () {
+      try {
+        if (!sessionStorage.getItem('hm_auth')) {
+          window.location.replace('auth.html?tab=login&next=account.html&reason=auth');
+        }
+      } catch (error) {
+        window.location.replace('auth.html?tab=login&next=account.html&reason=auth');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="HARDMODE — на главную">
+        <img src="assets/логотип.png" alt="" aria-hidden="true">
+        <span>HARDMODE</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="tariffs.html">Тарифы и зоны</a>
+        <a href="booking.html">Бронирование</a>
+        <a href="account.html" aria-current="page" data-account-link>Личный кабинет</a>
+      </nav>
+      <div class="header-actions">
+        <a href="auth.html?tab=login" class="btn btn-outline btn-sm" data-auth-link>Выйти</a>
+        <a href="booking.html" class="btn btn-primary btn-sm">Забронировать</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="account-page">
+    <div class="container">
+      <div class="account-head">
+        <div>
+          <div class="eyebrow">Личный кабинет</div>
+          <h1 id="accountGreeting">Артём, добро пожаловать</h1>
+          <p>Здесь собраны активные брони, история визитов, бонусы и настройки аккаунта.</p>
+        </div>
+        <div class="account-head-actions">
+          <a href="booking.html" class="btn btn-outline">Новая бронь</a>
+          <a href="tariffs.html" class="btn btn-primary">Смотреть тарифы</a>
+        </div>
+      </div>
+
+      <div class="account-layout">
+        <aside class="account-side panel" aria-label="Профиль и разделы кабинета">
+          <div class="account-user">
+            <span class="avatar" id="sideAvatar" aria-hidden="true">АК</span>
+            <div>
+              <b id="sideName">Артём Кузнецов</b>
+              <span>Уровень Gold</span>
+            </div>
+          </div>
+
+          <nav class="account-nav" aria-label="Разделы личного кабинета">
+            <a href="#overview" data-view="overview" class="is-active" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+              Обзор аккаунта
+            </a>
+            <a href="#bookings" data-view="bookings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8 3.5v4M16 3.5v4"/></svg>
+              Активные бронирования
+            </a>
+            <a href="#history" data-view="history">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              История посещений
+            </a>
+            <a href="#bonuses" data-view="bonuses">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></svg>
+              Бонусы
+            </a>
+            <a href="#settings" data-view="settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3h-4.4l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4.4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg>
+              Настройки
+            </a>
+          </nav>
+
+          <div class="account-side-actions">
+            <a href="booking.html" class="btn btn-primary btn-block side-book">Забронировать место</a>
+            <button type="button" class="side-logout" id="logoutBtn">Выйти из аккаунта</button>
+          </div>
+        </aside>
+
+        <div class="account-content">
+          <section class="acc-view" id="view-overview" data-view-panel="overview" aria-label="Обзор аккаунта">
+            <div class="stat-tiles">
+              <div class="stat-tile is-accent">
+                <span class="stat-tile-label">Бонусный баланс</span>
+                <b class="stat-tile-value">2 450</b>
+                <span class="stat-tile-sub">баллов · 1 балл = 1 ₽</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-tile-label">Активные брони</span>
+                <b class="stat-tile-value" id="statBookings">2</b>
+                <span class="stat-tile-sub" id="statNearest">ближайшая — сегодня в 18:00</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-tile-label">Посещений всего</span>
+                <b class="stat-tile-value">47</b>
+                <span class="stat-tile-sub">с марта 2024 года</span>
+              </div>
+              <div class="stat-tile">
+                <span class="stat-tile-label">Уровень лояльности</span>
+                <b class="stat-tile-value">Gold</b>
+                <span class="stat-tile-sub">до Platinum 1 050 баллов</span>
+              </div>
+            </div>
+
+            <section class="acc-panel panel" aria-labelledby="nearest-title">
+              <div class="acc-panel-head acc-panel-head--row">
+                <h2 id="nearest-title">Ближайшая сессия</h2>
+                <span class="pill">Подтверждено</span>
+              </div>
+              <dl class="info-grid">
+                <div class="info-cell"><dt>Дата</dt><dd>21 февраля, пятница</dd></div>
+                <div class="info-cell"><dt>Время начала</dt><dd>18:00</dd></div>
+                <div class="info-cell"><dt>Продолжительность</dt><dd>4 часа</dd></div>
+                <div class="info-cell"><dt>Игровая зона</dt><dd>Стандарт</dd></div>
+                <div class="info-cell"><dt>Игровое место</dt><dd class="is-blue">№ 12</dd></div>
+                <div class="info-cell"><dt>Номер брони</dt><dd>HM-4821</dd></div>
+              </dl>
+              <div class="acc-panel-foot">
+                <p>Оплата на стойке клуба · бронь хранится 15 минут после начала</p>
+                <a href="booking.html" class="btn btn-outline btn-xs">Изменить бронь</a>
+              </div>
+            </section>
+
+            <section class="acc-panel panel" aria-labelledby="user-info-title">
+              <div class="acc-panel-head">
+                <h2 id="user-info-title">Информация о пользователе</h2>
+                <span class="pill">Гость с марта 2024</span>
+              </div>
+              <dl class="info-grid">
+                <div class="info-cell"><dt>Имя</dt><dd id="infoName">Артём Кузнецов</dd></div>
+                <div class="info-cell"><dt>Телефон</dt><dd id="infoPhone">+7 914 770-21-36</dd></div>
+                <div class="info-cell"><dt>Электронная почта</dt><dd id="infoEmail">artem.k@mail.ru</dd></div>
+                <div class="info-cell"><dt>Логин</dt><dd id="infoLogin">artem_k</dd></div>
+                <div class="info-cell"><dt>Любимая зона</dt><dd>Стандарт</dd></div>
+                <div class="info-cell"><dt>Средняя сессия</dt><dd>4,5 часа</dd></div>
+              </dl>
+            </section>
+          </section>
+
+          <section class="acc-view" id="view-bookings" data-view-panel="bookings" aria-labelledby="bookings-title" hidden>
+            <h2 class="view-title" id="bookings-title">Активные бронирования</h2>
+            <p class="view-desc">Две подтверждённые брони на ближайшие дни. Отменить или перенести сессию можно не позднее чем за два часа до начала.</p>
+
+            <div class="bookings-list" id="bookingsList">
+              <article class="booking-card panel">
+                <div class="acc-panel-head">
+                  <h3>Бронь HM-4821</h3>
+                  <span class="pill">Подтверждено</span>
+                </div>
+                <dl class="info-grid">
+                  <div class="info-cell"><dt>Дата бронирования</dt><dd>21 февраля, пятница</dd></div>
+                  <div class="info-cell"><dt>Время начала</dt><dd>18:00</dd></div>
+                  <div class="info-cell"><dt>Продолжительность</dt><dd>4 часа</dd></div>
+                  <div class="info-cell"><dt>Игровая зона</dt><dd>Стандарт</dd></div>
+                  <div class="info-cell"><dt>Игровое место</dt><dd class="is-blue">№ 12</dd></div>
+                  <div class="info-cell"><dt>Статус</dt><dd>Ожидает оплаты на стойке</dd></div>
+                </dl>
+                <div class="booking-card-foot">
+                  <p>Предварительная стоимость: 600 ₽</p>
+                  <a href="booking.html" class="btn btn-outline btn-xs">Перенести</a>
+                </div>
+              </article>
+
+              <article class="booking-card panel">
+                <div class="acc-panel-head">
+                  <h3>Бронь HM-4796</h3>
+                  <span class="pill pill-warn">Ожидает подтверждения</span>
+                </div>
+                <dl class="info-grid">
+                  <div class="info-cell"><dt>Дата бронирования</dt><dd>23 февраля, воскресенье</dd></div>
+                  <div class="info-cell"><dt>Время начала</dt><dd>22:00</dd></div>
+                  <div class="info-cell"><dt>Продолжительность</dt><dd>Ночь, 22:00–08:00</dd></div>
+                  <div class="info-cell"><dt>Игровая зона</dt><dd>Стандарт</dd></div>
+                  <div class="info-cell"><dt>Игровое место</dt><dd class="is-blue">№ 7</dd></div>
+                  <div class="info-cell"><dt>Статус</dt><dd>Подтвердит администратор</dd></div>
+                </dl>
+                <div class="booking-card-foot">
+                  <p>Ночная ставка: 900 ₽ · подтверждение пришлём на почту</p>
+                  <a href="booking.html" class="btn btn-outline btn-xs">Изменить</a>
+                </div>
+              </article>
+            </div>
+
+            <div class="callout">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8 3.5v4M16 3.5v4"/></svg>
+              <p>Хотите ещё одну сессию? В <a href="booking.html" class="text-link">бронировании</a> вы увидите схему зоны с номерами мест и сразу узнаете, какие места свободны.</p>
+            </div>
+          </section>
+
+          <section class="acc-view" id="view-history" data-view-panel="history" aria-labelledby="history-title" hidden>
+            <h2 class="view-title" id="history-title">История предыдущих бронирований</h2>
+            <p class="view-desc">Завершённые визиты в клуб за последние месяцы. По каждому посещению начисляются бонусы — 5% от суммы.</p>
+
+            <div class="panel history-table-wrap">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Дата</th>
+                    <th scope="col">Зона</th>
+                    <th scope="col">Место</th>
+                    <th scope="col">Время</th>
+                    <th scope="col">Сумма</th>
+                    <th scope="col">Статус</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="history-mobile" id="historyMobile" aria-label="История предыдущих бронирований"></div>
+
+            <div class="callout">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              <p>Всего 47 визитов и 63 часа игры в 2024–2025 годах. Самая любимая зона — Стандарт, самая длинная сессия — 9 часов.</p>
+            </div>
+          </section>
+
+          <section class="acc-view" id="view-bonuses" data-view-panel="bonuses" aria-labelledby="bonuses-title" hidden>
+            <h2 class="view-title" id="bonuses-title">Бонусы и программа лояльности</h2>
+            <p class="view-desc">5% от каждой оплаченной сессии возвращаются баллами. Баллами можно оплатить до 50% следующего визита.</p>
+
+            <div class="bonus-grid">
+              <div class="bonus-balance">
+                <span class="bonus-balance-label">Текущий баланс</span>
+                <b class="bonus-balance-value">2 450</b>
+                <span class="bonus-balance-sub">баллов · доступно к списанию</span>
+                <div class="bonus-progress">
+                  <div class="bonus-progress-row">
+                    <b>Уровень Gold</b>
+                    <span class="to-next">До Platinum: 1 050 баллов</span>
+                  </div>
+                  <div class="progress-track" role="progressbar" aria-label="Прогресс до уровня Platinum" aria-valuemin="0" aria-valuemax="100" aria-valuenow="57">
+                    <div class="progress-fill"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ops-panel panel">
+                <h3>История операций</h3>
+                <p>Начисления и списания за последние 60 дней</p>
+                <div class="ops-list">
+                  <div class="op-row">
+                    <div><span class="op-title">Начисление за сессию</span><span class="op-meta">14 февраля 2025 · Стандарт, 4 часа</span></div>
+                    <span class="op-amount is-plus">+30</span>
+                  </div>
+                  <div class="op-row">
+                    <div><span class="op-title">Списание за визит</span><span class="op-meta">8 февраля 2025 · VIP-комната, 5 часов</span></div>
+                    <span class="op-amount is-minus">−800</span>
+                  </div>
+                  <div class="op-row">
+                    <div><span class="op-title">Начисление за сессию</span><span class="op-meta">8 февраля 2025 · VIP-комната, 5 часов</span></div>
+                    <span class="op-amount is-plus">+88</span>
+                  </div>
+                  <div class="op-row">
+                    <div><span class="op-title">Бонус за день рождения</span><span class="op-meta">1 февраля 2025 · акция клуба</span></div>
+                    <span class="op-amount is-plus">+500</span>
+                  </div>
+                  <div class="op-row">
+                    <div><span class="op-title">Начисление за сессию</span><span class="op-meta">25 января 2025 · Bootcamp, 5 часов</span></div>
+                    <span class="op-amount is-plus">+315</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="callout">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l2.4 5 5.6.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></svg>
+              <p>Баллы начисляются после оплаты на стойке клуба и хранятся 12 месяцев. Начисления появляются в истории в течение часа после визита.</p>
+            </div>
+          </section>
+
+          <section class="acc-view" id="view-settings" data-view-panel="settings" aria-labelledby="settings-title" hidden>
+            <h2 class="view-title" id="settings-title">Настройки аккаунта</h2>
+            <p class="view-desc">Личные данные, пароль и предпочтения уведомлений. Изменения сохраняются отдельно для каждого блока.</p>
+
+            <section class="settings-card panel" aria-labelledby="profile-edit-title">
+              <h3 id="profile-edit-title">Редактирование личной информации</h3>
+              <p>Эти данные видит только администратор клуба при подтверждении брони.</p>
+              <form class="settings-form" id="profileForm" novalidate>
+                <div class="field" id="setNameField">
+                  <label for="setName">Имя и фамилия</label>
+                  <input type="text" id="setName" name="name" autocomplete="name" value="Артём Кузнецов">
+                  <p class="field-error">Укажите имя (минимум 2 символа)</p>
+                </div>
+                <div class="field" id="setPhoneField">
+                  <label for="setPhone">Телефон</label>
+                  <input type="tel" id="setPhone" name="phone" autocomplete="tel" value="+7 914 770-21-36">
+                  <p class="field-error">Укажите телефон (не менее 10 цифр)</p>
+                </div>
+                <div class="field" id="setEmailField">
+                  <label for="setEmail">Электронная почта</label>
+                  <input type="email" id="setEmail" name="email" autocomplete="email" value="artem.k@mail.ru">
+                  <p class="field-error">Укажите корректную почту</p>
+                </div>
+                <div class="field" id="setBirthField">
+                  <label for="setBirth">Дата рождения</label>
+                  <input type="text" id="setBirth" name="birth" autocomplete="bday" placeholder="12 июня 1997" value="12 июня 1997">
+                  <p class="field-error">Укажите дату рождения</p>
+                </div>
+                <div class="settings-submit-row">
+                  <div class="form-alert" id="profileAlert" role="status" aria-live="polite"></div>
+                  <button type="submit" class="btn btn-primary btn-settings">Сохранить данные</button>
+                </div>
+              </form>
+            </section>
+
+            <div class="settings-two">
+              <section class="settings-card panel" aria-labelledby="password-title">
+                <h3 id="password-title">Пароль и безопасность</h3>
+                <p>Меняйте пароль раз в несколько месяцев — особенно если играете с общих устройств.</p>
+                <form class="settings-stack" id="passwordForm" novalidate>
+                  <div class="field" id="curPassField">
+                    <label for="curPass">Текущий пароль</label>
+                    <input type="password" id="curPass" autocomplete="current-password" placeholder="Введите текущий пароль">
+                    <p class="field-error">Введите текущий пароль</p>
+                  </div>
+                  <div class="field" id="newPassField">
+                    <label for="newPass">Новый пароль</label>
+                    <input type="password" id="newPass" autocomplete="new-password" placeholder="Минимум 6 символов">
+                    <p class="field-error">Пароль должен содержать не менее 6 символов</p>
+                  </div>
+                  <div class="field" id="repPassField">
+                    <label for="repPass">Повторите новый пароль</label>
+                    <input type="password" id="repPass" autocomplete="new-password" placeholder="Ещё раз">
+                    <p class="field-error" id="repPassError">Пароли не совпадают</p>
+                  </div>
+                  <div class="form-alert" id="passwordAlert" role="status" aria-live="polite"></div>
+                  <button type="submit" class="btn btn-blue btn-settings">Обновить пароль</button>
+                </form>
+              </section>
+
+              <section class="settings-card panel" aria-labelledby="prefs-title">
+                <h3 id="prefs-title">Предпочтения аккаунта</h3>
+                <p>Настройте, о чём клуб должен напоминать и когда.</p>
+                <div class="prefs-list">
+                  <div class="pref-item">
+                    <div><b>Напоминание о брони</b><small>За 2 часа до начала сессии</small></div>
+                    <label class="pref-toggle">
+                      <input type="checkbox" id="prefReminder" data-pref="reminder" aria-label="Напоминание о брони">
+                      <span class="switch-ui" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                  <div class="pref-item">
+                    <div><b>Письма об акциях</b><small>Ночные тарифы и специальные предложения</small></div>
+                    <label class="pref-toggle">
+                      <input type="checkbox" id="prefPromos" data-pref="promos" aria-label="Письма об акциях">
+                      <span class="switch-ui" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                  <div class="pref-item">
+                    <div><b>Автопродление брони</b><small>Продлевать сессию, если места свободны</small></div>
+                    <label class="pref-toggle">
+                      <input type="checkbox" id="prefAutoRenew" data-pref="autoRenew" aria-label="Автопродление брони">
+                      <span class="switch-ui" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                  <div class="pref-item">
+                    <div><b>Списывать бонусы автоматически</b><small>Применять баллы при оплате на стойке</small></div>
+                    <label class="pref-toggle">
+                      <input type="checkbox" id="prefAutoBonus" data-pref="autoBonus" aria-label="Списывать бонусы автоматически">
+                      <span class="switch-ui" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                </div>
+                <p class="pref-status" id="prefStatus" role="status" aria-live="polite">Предпочтения сохранены</p>
+              </section>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="HARDMODE — на главную">
+            <img src="assets/логотип.png" alt="" aria-hidden="true">
+            <span>HARDMODE</span>
+          </a>
+          <p>Премиальный компьютерный клуб в центре Читы. Четыре игровые зоны, 60 мест и круглосуточная работа для тех, кто играет серьёзно.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="HARDMODE во ВКонтакте">ВКонтакте</a>
+            <a href="#" aria-label="HARDMODE в Telegram">Telegram</a>
+            <a href="#" aria-label="HARDMODE в Discord">Discord</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="tariffs.html">Тарифы и зоны</a></li>
+            <li><a href="booking.html">Бронирование</a></li>
+            <li><a href="auth.html?tab=login">Вход и регистрация</a></li>
+            <li><a href="account.html" data-account-link>Личный кабинет</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <ul>
+            <li>г. Чита, ул. Ленина, 128, 2 этаж</li>
+            <li><a href="tel:+73022550410">+7 (3022) 55-04-10</a></li>
+            <li><a href="mailto:hello@hardmode.ru">hello@hardmode.ru</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>График работы</h4>
+          <ul>
+            <li>Круглосуточно, 7 дней в неделю</li>
+            <li>Ночная ставка: 22:00 — 08:00</li>
+            <li>Администратор на смене всегда</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 HARDMODE · Чита. Все права защищены.</span>
+        <span class="footer-legal">Публичная оферта · Политика конфиденциальности</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,678 @@
+.tariffs-head {
+  padding: 46px 0 34px;
+}
+
+.tariffs-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.tariffs-head h1 {
+  margin-bottom: 14px;
+  font-size: 36px;
+}
+
+.tariffs-head-row > div > p {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.info-card {
+  flex-shrink: 0;
+  width: 380px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.info-card h2 {
+  margin-bottom: 6px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.info-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.zone-rows {
+  padding-bottom: 8px;
+}
+
+.zone-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.zone-row:last-child {
+  margin-bottom: 0;
+}
+
+.zone-row-media {
+  position: relative;
+  min-height: 360px;
+  background: #0c0e13;
+}
+
+.zone-row-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zone-row-media .media-badge {
+  top: 14px;
+  left: 14px;
+  padding: 5px 11px;
+  font-size: 10.5px;
+}
+
+.zone-row.is-reversed .zone-row-media {
+  order: 2;
+}
+
+.zone-row-content {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 30px 26px;
+}
+
+.zone-label {
+  margin-bottom: 8px;
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.zone-row-content h2 {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.zone-desc {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.zone-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.zone-specs h3 {
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.zone-specs li {
+  position: relative;
+  margin-bottom: 7px;
+  padding-left: 11px;
+  color: var(--text-soft);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.zone-specs li::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  background: var(--red);
+}
+
+.zone-specs li strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.zone-price-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.price-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.big-price {
+  font-family: var(--font-head);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.rate-note {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.night-note {
+  margin-top: 4px;
+  color: var(--blue-light);
+  font-size: 10.5px;
+}
+
+.zone-price-row .btn {
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 18px;
+  font-size: 12px;
+}
+
+.hourly-section {
+  padding: 58px 0 0;
+}
+
+.hourly-section h2,
+.compare-section h2 {
+  font-size: 28px;
+}
+
+.hourly-section .sec-sub {
+  max-width: 640px;
+  margin-bottom: 22px;
+  font-size: 13px;
+}
+
+.table-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  padding: 12px 18px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.data-table td {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
+.data-table td:first-child {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.rates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.rate-card {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.rate-card.is-highlight {
+  background: var(--surface-2);
+}
+
+.rate-card h3 {
+  margin-bottom: 8px;
+  font-size: 14.5px;
+}
+
+.rate-card p {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.rate-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.rate-value small {
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.compare-section {
+  padding: 72px 0 0;
+}
+
+.compare-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 10px 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.compare-sub span {
+  color: var(--muted-2);
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.compare-table thead th {
+  border-top: 0;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-head);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.compare-table thead th:first-child {
+  background: #1b2130;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.compare-table tbody th {
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.compare-table tbody td {
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.compare-table .is-em {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.compare-col-param {
+  width: 16%;
+}
+
+.compare-col-zone {
+  width: 21%;
+}
+
+.compare-mobile {
+  display: none;
+}
+
+.tariffs-cta {
+  padding: 64px 0;
+}
+
+.cta-banner.is-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 34px 32px 34px 38px;
+  text-align: left;
+}
+
+.cta-banner.is-split h2 {
+  font-size: 25px;
+}
+
+.cta-banner.is-split p {
+  max-width: 560px;
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.cta-banner.is-split .cta-actions {
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.cta-banner.is-split .btn {
+  height: 40px;
+  padding: 0 20px;
+  font-size: 12px;
+}
+
+@media (max-width: 1000px) {
+  .tariffs-head-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .info-card {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .zone-row-content {
+    padding: 22px 22px 22px;
+  }
+
+  .zone-specs {
+    gap: 14px;
+  }
+
+  .zone-price-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .zone-price-row .btn {
+    align-self: flex-start;
+  }
+
+  .cta-banner.is-split {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 860px) {
+  .rates-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .tariffs-head {
+    padding: 28px 0 22px;
+  }
+
+  .tariffs-head h1 {
+    font-size: 28px;
+  }
+
+  .zone-row {
+    grid-template-columns: 1fr;
+  }
+
+  .zone-row-media,
+  .zone-row.is-reversed .zone-row-media {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .zone-row-content {
+    padding: 18px 16px 18px;
+  }
+
+  .zone-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .zone-label::before {
+    content: '';
+    width: 3px;
+    height: 9px;
+    background: var(--blue);
+    flex-shrink: 0;
+  }
+
+  .zone-row-content h2 {
+    font-size: 20px;
+  }
+
+  .zone-specs {
+    gap: 16px;
+  }
+
+  .zone-specs li {
+    font-size: 10.5px;
+  }
+
+  .zone-price-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .zone-price-row .btn {
+    align-self: stretch;
+    height: 40px;
+  }
+
+  .hourly-section {
+    padding-top: 42px;
+  }
+
+  .hourly-section h2,
+  .compare-section h2 {
+    font-size: 23px;
+  }
+
+  .hourly-section .sec-sub {
+    font-size: 12.5px;
+  }
+
+  .data-table {
+    table-layout: fixed;
+  }
+
+  .data-table th {
+    padding: 10px 5px;
+    font-size: 8.5px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .data-table th:first-child,
+  .data-table td:first-child {
+    width: 25%;
+    padding-left: 12px;
+  }
+
+  .data-table td {
+    padding: 11px 5px;
+    font-size: 10.5px;
+  }
+
+  .data-table td:first-child {
+    font-size: 10px;
+  }
+
+  .rate-card {
+    padding: 16px;
+  }
+
+  .compare-section {
+    padding-top: 46px;
+  }
+
+  .compare-sub {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 16px;
+    font-size: 12px;
+  }
+
+  .compare-sub p {
+    position: relative;
+    padding-left: 12px;
+  }
+
+  .compare-sub p::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    background: var(--red);
+  }
+
+  .compare-desktop {
+    display: none;
+  }
+
+  .compare-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .compare-mobile .table-card {
+    overflow: hidden;
+  }
+
+  .compare-mobile table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .compare-mobile th,
+  .compare-mobile td {
+    padding: 9px 7px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.4;
+  }
+
+  .compare-mobile thead th {
+    border-top: 0;
+    background: var(--surface-2);
+    font-family: var(--font-head);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  .compare-mobile thead th:first-child {
+    width: 26%;
+    background: #1b2130;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .compare-mobile tbody th {
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .compare-mobile tbody td {
+    background: var(--surface);
+    color: var(--text-soft);
+    font-size: 10px;
+  }
+
+  .compare-mobile .is-em {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .tariffs-cta {
+    padding: 44px 0 40px;
+  }
+
+  .cta-banner.is-split {
+    padding: 28px 20px;
+    gap: 18px;
+  }
+
+  .cta-banner.is-split h2 {
+    font-size: 22px;
+  }
+
+  .cta-banner.is-split .cta-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронирование — HARDMODE</title>
+  <meta name="description" content="Онлайн-бронирование игрового места в клубе HARDMODE: выберите зону, дату, время и место на схеме зала.">
+  <link rel="icon" href="assets/логотип.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="HARDMODE — на главную">
+        <img src="assets/логотип.png" alt="" aria-hidden="true">
+        <span>HARDMODE</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="tariffs.html">Тарифы и зоны</a>
+        <a href="booking.html" aria-current="page">Бронирование</a>
+        <a href="account.html" data-account-link>Личный кабинет</a>
+      </nav>
+      <div class="header-actions">
+        <a href="auth.html?tab=login" class="btn btn-outline btn-sm" data-auth-link>Войти</a>
+        <a href="booking.html" class="btn btn-primary btn-sm">Забронировать</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="booking-page">
+    <div class="container">
+      <div class="booking-head">
+        <h1>Бронирование</h1>
+        <p>Выберите зону, дату и время, чтобы забронировать игровое пространство.</p>
+      </div>
+
+      <ol class="stepper" aria-label="Этапы бронирования">
+        <li class="step">
+          <span class="step-num">1</span>
+          <span class="step-label">Зона</span>
+        </li>
+        <li class="step-line" aria-hidden="true"></li>
+        <li class="step">
+          <span class="step-num">2</span>
+          <span class="step-label">Дата и время</span>
+        </li>
+        <li class="step-line" aria-hidden="true"></li>
+        <li class="step">
+          <span class="step-num">3</span>
+          <span class="step-label">Данные и оплата</span>
+        </li>
+      </ol>
+
+      <div class="booking-layout">
+        <div class="booking-left">
+          <section class="zone-choice" aria-labelledby="zone-choice-title">
+            <h2 id="zone-choice-title">Выбор зоны</h2>
+            <div class="zone-options" role="group" aria-label="Игровая зона">
+              <button type="button" class="zone-option is-active" data-zone="standart" data-name="STANDART" aria-pressed="true">
+                <img src="assets/зал.png" alt="Зал STANDART">
+                <span class="zone-option-body">
+                  <span class="zone-option-name">STANDART</span>
+                  <span class="zone-option-price">от 150 ₽ / час</span>
+                </span>
+                <span class="option-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </button>
+              <button type="button" class="zone-option" data-zone="vip1" data-name="VIP1" aria-pressed="false">
+                <img src="assets/вип.png" alt="VIP1">
+                <span class="zone-option-body">
+                  <span class="zone-option-name">VIP1</span>
+                  <span class="zone-option-price">от 350 ₽ / час</span>
+                </span>
+                <span class="option-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </button>
+              <button type="button" class="zone-option" data-zone="vip2" data-name="VIP2" aria-pressed="false">
+                <img src="assets/вип.png" alt="VIP2">
+                <span class="zone-option-body">
+                  <span class="zone-option-name">VIP2</span>
+                  <span class="zone-option-price">от 350 ₽ / час</span>
+                </span>
+                <span class="option-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </button>
+              <button type="button" class="zone-option" data-zone="bootcamp" data-name="BOOTCAMP" aria-pressed="false">
+                <img src="assets/буткемп.png" alt="BOOTCAMP">
+                <span class="zone-option-body">
+                  <span class="zone-option-name">BOOTCAMP</span>
+                  <span class="zone-option-price">от 1400 ₽ / час</span>
+                </span>
+                <span class="option-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </button>
+              <button type="button" class="zone-option" data-zone="console" data-name="CONSOLE" aria-pressed="false">
+                <img src="assets/консоли.png" alt="CONSOLE">
+                <span class="zone-option-body">
+                  <span class="zone-option-name">CONSOLE</span>
+                  <span class="zone-option-price">от 250 ₽ / час</span>
+                </span>
+                <span class="option-check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <div class="booking-pickers">
+            <section class="panel picker-panel" aria-labelledby="date-title">
+              <h2 id="date-title">Выберите дату</h2>
+              <div class="cal-head">
+                <button type="button" class="cal-nav" id="calPrev" aria-label="Предыдущий месяц">‹</button>
+                <span class="cal-month" id="calMonth" aria-live="polite">Февраль 2025</span>
+                <button type="button" class="cal-nav" id="calNext" aria-label="Следующий месяц">›</button>
+              </div>
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+              </div>
+              <div class="cal-grid" id="calGrid" role="group" aria-label="Календарь"></div>
+            </section>
+
+            <section class="panel picker-panel" aria-labelledby="time-title">
+              <h2 id="time-title">Выберите время</h2>
+              <div class="time-select-wrap">
+                <label class="sr-only" for="timeSelect">Интервал времени</label>
+                <select id="timeSelect" class="time-select">
+                  <option value="16-18">С 16:00 до 18:00</option>
+                  <option value="17-21" selected>С 17:00 до 21:00</option>
+                  <option value="18-22">С 18:00 до 22:00</option>
+                  <option value="night">С 22:00 до 08:00 · ночной тариф</option>
+                </select>
+              </div>
+              <div class="time-chips" role="group" aria-label="Быстрый выбор времени">
+                <button type="button" class="time-chip" data-preset="16-18">16:00–18:00</button>
+                <button type="button" class="time-chip is-active" data-preset="17-21">17:00–21:00</button>
+                <button type="button" class="time-chip" data-preset="18-22">18:00–22:00</button>
+                <button type="button" class="time-chip time-chip-night" data-preset="night">Ночной тариф · 22:00–08:00</button>
+              </div>
+              <button type="button" class="other-time-btn" id="otherTimeBtn">
+                <span>Другое время</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+              </button>
+              <p class="time-hint" id="timeHint" aria-live="polite" hidden></p>
+            </section>
+          </div>
+        </div>
+
+        <aside class="scheme-col" aria-labelledby="scheme-title">
+          <div class="scheme-panel">
+            <div class="scheme-head">
+              <h2 id="scheme-title">Схема зала</h2>
+              <ul class="scheme-legend" aria-label="Обозначения мест">
+                <li><span class="legend-dot free"></span>Свободно</li>
+                <li><span class="legend-dot selected"></span>Выбрано</li>
+                <li><span class="legend-dot busy"></span>Занято</li>
+              </ul>
+            </div>
+            <div class="scheme-whole" id="schemeWhole" hidden>
+              <strong>Комната бронируется целиком</strong>
+              <span>В вашем распоряжении все 5 мест BOOTCAMP.</span>
+            </div>
+            <div class="seats-grid" id="seatsGrid" role="group" aria-label="Места в зале"></div>
+            <div class="scheme-info">
+              <span class="scheme-info-zone">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 6h9a4 4 0 0 1 3.9 3.1l1 5.1a2.6 2.6 0 0 1-4.6 2.2L15.5 15h-7l-1.3 1.4a2.6 2.6 0 0 1-4.6-2.2l1-5.1A4 4 0 0 1 7.5 6zm1.3 4.2v1.6H7.2v1.5h1.6v1.6h1.5v-1.6h1.6v-1.5H10.3v-1.6H8.8zm7.8.1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm-2 1.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>
+                Зона: <span id="summaryZone">STANDART</span>
+              </span>
+              <span class="scheme-info-seat" id="summarySeat">Место №16</span>
+            </div>
+          </div>
+          <div class="scheme-checkout">
+            <div class="scheme-total">
+              <span>Итого</span>
+              <strong id="summaryTotal">600 ₽</strong>
+            </div>
+            <div class="scheme-discount" id="summaryDiscount" hidden>
+              <span>Скидка</span>
+              <span id="summaryDiscountValue">−0 ₽</span>
+            </div>
+            <button type="button" class="btn btn-primary scheme-continue" id="continueBtn">Продолжить <span aria-hidden="true">→</span></button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="HARDMODE — на главную">
+            <img src="assets/логотип.png" alt="" aria-hidden="true">
+            <span>HARDMODE</span>
+          </a>
+          <p>Премиальный компьютерный клуб в центре Читы. Четыре игровые зоны, 60 мест и круглосуточная работа для тех, кто играет серьёзно.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="tariffs.html">Тарифы и зоны</a></li>
+            <li><a href="booking.html">Бронирование</a></li>
+            <li><a href="auth.html?tab=login">Вход и регистрация</a></li>
+            <li><a href="account.html" data-account-link>Личный кабинет</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <ul>
+            <li>г. Чита, ул. Ленина, 128, 2 этаж</li>
+            <li><a href="tel:+73022550410">+7 (3022) 55-04-10</a></li>
+            <li><a href="mailto:hello@hardmode.ru">hello@hardmode.ru</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>График работы</h4>
+          <ul>
+            <li>Круглосуточно, 7 дней в неделю</li>
+            <li>Ночная ставка: 22:00 — 08:00</li>
+            <li>Администратор на смене всегда</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 HARDMODE · Чита. Все права защищены.</span>
+        <span class="footer-legal">Публичная оферта · Политика конфиденциальности</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="customTimeDialog" aria-labelledby="custom-time-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="custom-time-title">Другое время</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">×</button>
+      </div>
+      <p class="modal-text">Выберите время начала и длительность сессии. Стоимость пересчитается автоматически.</p>
+      <form id="customTimeForm" novalidate>
+        <div class="field">
+          <label for="customStart">Время начала</label>
+          <select id="customStart"></select>
+        </div>
+        <div class="field">
+          <label for="customDuration">Длительность</label>
+          <select id="customDuration">
+            <option value="1">1 час</option>
+            <option value="2">2 часа</option>
+            <option value="3">3 часа</option>
+            <option value="4" selected>4 часа</option>
+            <option value="5">5 часов</option>
+            <option value="6">6 часов</option>
+            <option value="7">7 часов</option>
+            <option value="8">8 часов</option>
+            <option value="9">9 часов</option>
+            <option value="10">10 часов</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" data-close-dialog>Отмена</button>
+          <button type="submit" class="btn btn-primary">Применить</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="confirmDialog" aria-labelledby="confirm-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h2 id="confirm-title">Проверьте бронь</h2>
+        <button type="button" class="modal-close" data-close-dialog aria-label="Закрыть">×</button>
+      </div>
+      <p class="modal-text">Оплата производится на стойке клуба. Бронь держится до начала сессии, подтверждение брони занимает минуту.</p>
+      <dl class="summary-list" id="confirmSummary"></dl>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close-dialog>Назад</button>
+        <button type="button" class="btn btn-primary" id="confirmSubmit">Подтвердить бронь</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/common.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

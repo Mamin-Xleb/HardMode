@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тарифы и зоны — HARDMODE</title>
+  <meta name="description" content="Игровые зоны и стоимость HARDMODE: Стандарт, VIP-комната, Bootcamp и зона консолей. Почасовая сетка, скидки и сравнение зон.">
+  <link rel="icon" href="assets/логотип.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tariffs.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="HARDMODE — на главную">
+        <img src="assets/логотип.png" alt="" aria-hidden="true">
+        <span>HARDMODE</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="tariffs.html" aria-current="page">Тарифы и зоны</a>
+        <a href="booking.html">Бронирование</a>
+        <a href="account.html" data-account-link>Личный кабинет</a>
+      </nav>
+      <div class="header-actions">
+        <a href="auth.html?tab=login" class="btn btn-outline btn-sm" data-auth-link>Войти</a>
+        <a href="booking.html" class="btn btn-primary btn-sm">Забронировать</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tariffs-head" aria-labelledby="tariffs-title">
+      <div class="container tariffs-head-row">
+        <div>
+          <div class="eyebrow">Тарифы</div>
+          <h1 id="tariffs-title">Игровые зоны и стоимость</h1>
+          <p>Четыре формата игры в одном клубе: общий зал, приватная VIP-комната, звукоизолированная Bootcamp-комната и зона консолей. Выбирайте по задаче — от часовой прокрутки до ночной сессии на компанию.</p>
+        </div>
+        <aside class="info-card" aria-label="Как читать цены">
+          <h2>Как читать цены</h2>
+          <p>Значения ориентировочные и не являются публичной офертой. Точную стоимость сессии подтвердит администратор при бронировании. Оплата — на стойке клуба, онлайн-оплата на первом этапе не требуется.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="zone-rows" aria-label="Описание игровых зон">
+      <div class="container">
+        <article class="zone-row">
+          <div class="zone-row-media">
+            <img src="assets/зал.png" alt="Стандартная компьютерная зона: ряд игровых мест в общем зале">
+            <span class="media-badge">24 места</span>
+          </div>
+          <div class="zone-row-content">
+            <div class="zone-label">Зона 1 · Общий зал</div>
+            <h2>Стандартная компьютерная зона</h2>
+            <p class="zone-desc">Базовая и самая востребованная зона клуба: 24 места в открытом зале с единым освещением и общей сетью. Подходит для соло-игры, матчмейкинга и ночных сессий в наушниках.</p>
+            <div class="zone-specs">
+              <div>
+                <h3>Преимущества</h3>
+                <ul>
+                  <li>Самая доступная ставка в клубе</li>
+                  <li>Кресла с регулировкой и <strong>поддержкой поясницы</strong></li>
+                  <li>Свободный вход для гостей без брони при наличии мест</li>
+                  <li>Доставка еды к столу</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Оборудование</h3>
+                <ul>
+                  <li>CPU: <strong>Intel Core i5-12400F</strong></li>
+                  <li>GPU: <strong>NVIDIA RTX 4060</strong>, 16 ГБ</li>
+                  <li>Память: 32 ГБ DDR4, NVMe 1 ТБ</li>
+                  <li>Монитор 24", <strong>240 Гц</strong>, 1080p</li>
+                  <li>Клавиатура механическая, мышь 8000 DPI, гарнитура 7.1</li>
+                </ul>
+              </div>
+            </div>
+            <div class="zone-price-row">
+              <div>
+                <div class="price-line">
+                  <span class="big-price">150 ₽</span>
+                  <span class="rate-note">в час · 600 ₽ за 4 часа</span>
+                </div>
+                <div class="night-note">Ночь с 22:00 до 08:00 — 900 ₽</div>
+              </div>
+              <a href="booking.html?zone=standart" class="btn btn-primary">Забронировать зону</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="zone-row is-reversed">
+          <div class="zone-row-media">
+            <img src="assets/вип.png" alt="VIP-комната с игровыми местами и приглушённым освещением">
+            <span class="media-badge">комната на 4 гостей</span>
+          </div>
+          <div class="zone-row-content">
+            <div class="zone-label">Зона 2 · Премиум</div>
+            <h2>VIP-комната</h2>
+            <p class="zone-desc">Отдельная закрытая комната для тех, кто пришёл за приватностью: дверь только для вашей компании, мягкая мебель, приглушённый свет и собственный климат-контроль. Комната сдаётся целиком, а не по местам.</p>
+            <div class="zone-specs">
+              <div>
+                <h3>Преимущества</h3>
+                <ul>
+                  <li>Полная приватность — <strong>дверь закрывается изнутри</strong></li>
+                  <li>Диван и зона отдыха внутри комнаты</li>
+                  <li>Мини-бар и приоритетная доставка еды</li>
+                  <li>Возможность подключить свою периферию</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Оборудование</h3>
+                <ul>
+                  <li>CPU: <strong>Intel Core i7-13700</strong></li>
+                  <li>GPU: <strong>NVIDIA RTX 4070 Super</strong>, 12 ГБ</li>
+                  <li>Память: 32 ГБ DDR5, NVMe 2 ТБ</li>
+                  <li>Монитор 27", <strong>240 Гц</strong>, 1440p</li>
+                  <li>Беспроводные мышь и клавиатура, гарнитура pro</li>
+                </ul>
+              </div>
+            </div>
+            <div class="zone-price-row">
+              <div>
+                <div class="price-line">
+                  <span class="big-price">350 ₽</span>
+                  <span class="rate-note">в час · 1 300 ₽ за 4 часа</span>
+                </div>
+                <div class="night-note">Ночь с 22:00 до 08:00 — 2 600 ₽</div>
+              </div>
+              <a href="booking.html?zone=vip1" class="btn btn-primary">Забронировать зону</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="zone-row">
+          <div class="zone-row-media">
+            <img src="assets/буткемп.png" alt="Bootcamp-комната: пять игровых мест напротив друг друга">
+            <span class="media-badge">5 мест · комната целиком</span>
+          </div>
+          <div class="zone-row-content">
+            <div class="zone-label">Зона 3 · Командная</div>
+            <h2>Bootcamp-комната</h2>
+            <p class="zone-desc">Звукоизолированное помещение для сосредоточенной командной игры и тренировок. Пять одинаковых конфигураций, столы напротив друг друга, экран для разбора реплеев — и ни одного постороннего звука за стеной.</p>
+            <div class="zone-specs">
+              <div>
+                <h3>Преимущества</h3>
+                <ul>
+                  <li><strong>Шумоизоляция:</strong> крик не слышно в общем зале</li>
+                  <li>Комната сдаётся целиком под состав из 5 человек</li>
+                  <li>Экран для разбора матчей и общей карты</li>
+                  <li>Скидка 15% при бронировании от 4 часов</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Оборудование</h3>
+                <ul>
+                  <li>5× CPU: <strong>Intel Core i7-13700F</strong></li>
+                  <li>5× GPU: <strong>NVIDIA RTX 4070</strong>, 12 ГБ</li>
+                  <li>Память: 32 ГБ DDR5, NVMe 1 ТБ</li>
+                  <li>Мониторы 24", <strong>240 Гц</strong>, 1 мс</li>
+                  <li>Общий 65" экран на стене, микрофоны с шумоподавлением</li>
+                </ul>
+              </div>
+            </div>
+            <div class="zone-price-row">
+              <div>
+                <div class="price-line">
+                  <span class="big-price">1 400 ₽</span>
+                  <span class="rate-note">комната в час · 5 200 ₽ за 4 часа</span>
+                </div>
+                <div class="night-note">Ночь с 22:00 до 08:00 — 8 900 ₽</div>
+              </div>
+              <a href="booking.html?zone=bootcamp" class="btn btn-primary">Забронировать зону</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="zone-row is-reversed">
+          <div class="zone-row-media">
+            <img src="assets/консоли.png" alt="Зона консолей с телевизором и диванами">
+            <span class="media-badge">8 мест · 4 телевизора</span>
+          </div>
+          <div class="zone-row-content">
+            <div class="zone-label">Зона 4 · Консоли</div>
+            <h2>Зона с игровыми консолями</h2>
+            <p class="zone-desc">Отдельная зона для тех, кто устал от мыши и клавиатуры: четыре телевизора 4K, PlayStation 5, диваны-кресла и библиотека релизов. Отличный формат для друзей, семьи и казуального вечера.</p>
+            <div class="zone-specs">
+              <div>
+                <h3>Преимущества</h3>
+                <ul>
+                  <li>Игра вдвоём на одном экране — <strong>2 геймпада на место</strong></li>
+                  <li>Библиотека дисков и цифровых изданий включена</li>
+                  <li>Диванная зона, можно играть с едой в руках</li>
+                  <li>Подходит для детей и семейного визита</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Оборудование</h3>
+                <ul>
+                  <li>4× <strong>PlayStation 5</strong> (дисковая версия)</li>
+                  <li>Телевизоры 65", <strong>4K HDR</strong>, 120 Гц</li>
+                  <li>2 беспроводных геймпада на место</li>
+                  <li>Кресла-диваны, столики для еды и напитков</li>
+                  <li>Подключение своей флешки с играми</li>
+                </ul>
+              </div>
+            </div>
+            <div class="zone-price-row">
+              <div>
+                <div class="price-line">
+                  <span class="big-price">250 ₽</span>
+                  <span class="rate-note">в час · 950 ₽ за 4 часа</span>
+                </div>
+                <div class="night-note">Ночь с 22:00 до 08:00 — 1 600 ₽</div>
+              </div>
+              <a href="booking.html?zone=console" class="btn btn-primary">Забронировать зону</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="hourly-section" aria-labelledby="hourly-title">
+      <div class="container">
+        <div class="eyebrow">Почасовая сетка</div>
+        <h2 id="hourly-title">Сколько стоит игра по времени</h2>
+        <p class="sec-sub">Цены зафиксированы на этапе бронирования: если вы зашли в 23:00 на 4 часа, платите по ставке начала сессии.</p>
+        <div class="table-card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Зона</th>
+                <th scope="col">1 час</th>
+                <th scope="col">4 часа</th>
+                <th scope="col">8 часов</th>
+                <th scope="col">Ночь 22:00–08:00</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Стандарт</td>
+                <td>150 ₽</td>
+                <td>600 ₽</td>
+                <td>1 120 ₽</td>
+                <td>900 ₽</td>
+              </tr>
+              <tr>
+                <td>VIP-комната</td>
+                <td>350 ₽</td>
+                <td>1 300 ₽</td>
+                <td>2 480 ₽</td>
+                <td>2 600 ₽</td>
+              </tr>
+              <tr>
+                <td>Bootcamp (комната)</td>
+                <td>1 400 ₽</td>
+                <td>5 200 ₽</td>
+                <td>9 800 ₽</td>
+                <td>8 900 ₽</td>
+              </tr>
+              <tr>
+                <td>Консоли</td>
+                <td>250 ₽</td>
+                <td>950 ₽</td>
+                <td>1 800 ₽</td>
+                <td>1 600 ₽</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rates-grid">
+          <article class="rate-card">
+            <h3>Длительная сессия</h3>
+            <p>Бронирование от 6 часов подряд даёт скидку 10% на любую зону. Перерывы внутри сессии не оплачиваются.</p>
+            <div class="rate-value">−10% <small>от 6 часов</small></div>
+          </article>
+          <article class="rate-card is-highlight">
+            <h3>Ночная сессия</h3>
+            <p>Блок с 22:00 до 08:00 с фиксированной ценой. Самый выгодный вариант для длинной игры в будни.</p>
+            <div class="rate-value">от 900 ₽ <small>/ ночь</small></div>
+          </article>
+          <article class="rate-card">
+            <h3>Абонемент</h3>
+            <p>Пакет часов на стандартной зоне со сроком действия 60 дней. Оформляется на стойке клуба после регистрации.</p>
+            <div class="rate-value">2 600 ₽ <small>/ 20 часов</small></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="compare-section" aria-labelledby="compare-title">
+      <div class="container">
+        <div class="eyebrow">Сравнение</div>
+        <h2 id="compare-title">Чем зоны отличаются друг от друга</h2>
+        <div class="compare-sub">
+          <p>Выделенный столбец — формат, который выбирают чаще всего.</p>
+          <span>Все зоны доступны для бронирования по номеру места.</span>
+        </div>
+
+        <div class="table-card compare-desktop">
+          <table class="compare-table">
+            <colgroup>
+              <col class="compare-col-param">
+              <col class="compare-col-zone">
+              <col class="compare-col-zone">
+              <col class="compare-col-zone">
+              <col class="compare-col-zone">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Параметр</th>
+                <th scope="col">Стандарт</th>
+                <th scope="col">VIP</th>
+                <th scope="col">Bootcamp</th>
+                <th scope="col">Консоли</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Тип</th>
+                <td>Общий зал</td>
+                <td>Отдельная комната</td>
+                <td>Звукоизолированная комната</td>
+                <td>Общая зона с диванами</td>
+              </tr>
+              <tr>
+                <th scope="row">Вместимость</th>
+                <td class="is-em">1 гость</td>
+                <td>до 4 гостей</td>
+                <td>команда из 5 человек</td>
+                <td>8 мест, по 2 на экран</td>
+              </tr>
+              <tr>
+                <th scope="row">Монитор</th>
+                <td>24", 240 Гц · 1080p</td>
+                <td>27", 240 Гц · 1440p</td>
+                <td>24", 240 Гц + 65" на стене</td>
+                <td>65" 4K HDR телевизор</td>
+              </tr>
+              <tr>
+                <th scope="row">Конфигурация</th>
+                <td>i5-12400F · RTX 4060</td>
+                <td>i7-13700 · RTX 4070 Super</td>
+                <td>5× i7-13700F · RTX 4070</td>
+                <td>PlayStation 5 · 2 геймпада</td>
+              </tr>
+              <tr>
+                <th scope="row">Шумоизоляция</th>
+                <td>Нет · правило наушников</td>
+                <td>Дверь закрывается</td>
+                <td class="is-em">Полная</td>
+                <td>Нет</td>
+              </tr>
+              <tr>
+                <th scope="row">Дополнительно</th>
+                <td>Доставка к столу</td>
+                <td>Мини-бар, диван, климат</td>
+                <td>Экран для разборов, свет по команде</td>
+                <td>Библиотека игр, диваны</td>
+              </tr>
+              <tr>
+                <th scope="row">Ставка</th>
+                <td class="is-em">150 ₽ / час</td>
+                <td class="is-em">350 ₽ / час</td>
+                <td class="is-em">1 400 ₽ / комната</td>
+                <td class="is-em">250 ₽ / час</td>
+              </tr>
+              <tr>
+                <th scope="row">Подходит</th>
+                <td>Для одиночной игры и ночёвок</td>
+                <td>Для приватного отдыха вдвоём</td>
+                <td>Для тренировок состава</td>
+                <td>Для друзей и семьи</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="compare-mobile">
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Параметр</th>
+                  <th scope="col">Стандарт</th>
+                  <th scope="col">VIP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Тип</th>
+                  <td>Общий зал</td>
+                  <td>Отдельная комната</td>
+                </tr>
+                <tr>
+                  <th scope="row">Вместимость</th>
+                  <td class="is-em">1 гость</td>
+                  <td>до 4 гостей</td>
+                </tr>
+                <tr>
+                  <th scope="row">Монитор</th>
+                  <td>24", 240 Гц · 1080p</td>
+                  <td>27", 240 Гц · 1440p</td>
+                </tr>
+                <tr>
+                  <th scope="row">Конфигурация</th>
+                  <td>i5-12400F · RTX 4060</td>
+                  <td>i7-13700 · RTX 4070 Super</td>
+                </tr>
+                <tr>
+                  <th scope="row">Шумоизоляция</th>
+                  <td>Нет · правило наушников</td>
+                  <td>Дверь закрывается</td>
+                </tr>
+                <tr>
+                  <th scope="row">Дополнительно</th>
+                  <td>Доставка к столу</td>
+                  <td>Мини-бар, диван, климат</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ставка</th>
+                  <td class="is-em">150 ₽ / час</td>
+                  <td class="is-em">350 ₽ / час</td>
+                </tr>
+                <tr>
+                  <th scope="row">Подходит</th>
+                  <td>Для одиночной игры и ночёвок</td>
+                  <td>Для приватного отдыха вдвоём</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Параметр</th>
+                  <th scope="col">Bootcamp</th>
+                  <th scope="col">Консоли</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Тип</th>
+                  <td>Звукоизолированная комната</td>
+                  <td>Общая зона с диванами</td>
+                </tr>
+                <tr>
+                  <th scope="row">Вместимость</th>
+                  <td>команда из 5 человек</td>
+                  <td>8 мест, по 2 на экран</td>
+                </tr>
+                <tr>
+                  <th scope="row">Монитор</th>
+                  <td>24", 240 Гц + 65" на стене</td>
+                  <td>65" 4K HDR телевизор</td>
+                </tr>
+                <tr>
+                  <th scope="row">Конфигурация</th>
+                  <td>5× i7-13700F · RTX 4070</td>
+                  <td>PlayStation 5 · 2 геймпада</td>
+                </tr>
+                <tr>
+                  <th scope="row">Шумоизоляция</th>
+                  <td class="is-em">Полная</td>
+                  <td>Нет</td>
+                </tr>
+                <tr>
+                  <th scope="row">Дополнительно</th>
+                  <td>Экран для разборов, свет по команде</td>
+                  <td>Библиотека игр, диваны</td>
+                </tr>
+                <tr>
+                  <th scope="row">Ставка</th>
+                  <td class="is-em">1 400 ₽ / комната</td>
+                  <td class="is-em">250 ₽ / час</td>
+                </tr>
+                <tr>
+                  <th scope="row">Подходит</th>
+                  <td>Для тренировок состава</td>
+                  <td>Для друзей и семьи</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tariffs-cta" aria-labelledby="tariffs-cta-title">
+      <div class="container">
+        <div class="cta-banner is-split">
+          <div>
+            <h2 id="tariffs-cta-title">Определились с зоной? Занимайте место</h2>
+            <p>В бронировании вы увидите схему залов с номерами мест: свободные, занятые и выбранные обозначены разными цветами. Подтверждение занимает минуту, оплата — на стойке.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="booking.html" class="btn btn-primary">Забронировать</a>
+            <a href="auth.html?tab=login&amp;next=account.html" class="btn btn-outline" data-login-account>Войти в аккаунт</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="HARDMODE — на главную">
+            <img src="assets/логотип.png" alt="" aria-hidden="true">
+            <span>HARDMODE</span>
+          </a>
+          <p>Премиальный компьютерный клуб в центре Читы. Четыре игровые зоны, 60 мест и круглосуточная работа для тех, кто играет серьёзно.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="tariffs.html">Тарифы и зоны</a></li>
+            <li><a href="booking.html">Бронирование</a></li>
+            <li><a href="auth.html?tab=login">Вход и регистрация</a></li>
+            <li><a href="account.html" data-account-link>Личный кабинет</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <ul>
+            <li>г. Чита, ул. Ленина, 128, 2 этаж</li>
+            <li><a href="tel:+73022550410">+7 (3022) 55-04-10</a></li>
+            <li><a href="mailto:hello@hardmode.ru">hello@hardmode.ru</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>График работы</h4>
+          <ul>
+            <li>Круглосуточно, 7 дней в неделю</li>
+            <li>Ночная ставка: 22:00 — 08:00</li>
+            <li>Администратор на смене всегда</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 HARDMODE · Чита. Все права защищены.</span>
+        <span class="footer-legal">Публичная оферта · Политика конфиденциальности</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+</body>
+</html>

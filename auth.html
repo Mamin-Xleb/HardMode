@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход и регистрация — HARDMODE</title>
+  <meta name="description" content="Вход в личный кабинет HARDMODE или регистрация нового аккаунта.">
+  <link rel="icon" href="assets/логотип.png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="HARDMODE — на главную">
+        <img src="assets/логотип.png" alt="" aria-hidden="true">
+        <span>HARDMODE</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="tariffs.html">Тарифы и зоны</a>
+        <a href="booking.html">Бронирование</a>
+        <a href="account.html" data-account-link>Личный кабинет</a>
+      </nav>
+      <div class="header-actions">
+        <a href="auth.html?tab=login" class="btn btn-outline btn-sm" data-auth-link>Войти</a>
+        <a href="booking.html" class="btn btn-primary btn-sm">Забронировать</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="container">
+      <div class="auth-layout">
+        <section class="auth-visual" aria-labelledby="auth-visual-title">
+          <a href="index.html" class="logo" aria-label="HARDMODE — на главную">
+            <img src="assets/логотип.png" alt="" aria-hidden="true">
+            <span>HARDMODE</span>
+          </a>
+          <h2 id="auth-visual-title">Ваш аккаунт в клубе</h2>
+          <p>Один вход — и бронирования, бонусы и история посещений всегда под рукой. Регистрация занимает меньше минуты.</p>
+          <ul class="auth-benefits">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span>Быстрое бронирование без повторного заполнения данных</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span>Бонусы за каждое посещение и списание их при оплате</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span>История сессий и напоминания о подтверждённых бронях</span>
+            </li>
+          </ul>
+          <p class="auth-benefits-note">Уже играли в HARDMODE? Просто войдите — ваши бонусы сохранятся.</p>
+        </section>
+
+        <section class="auth-card panel" aria-label="Авторизация">
+          <div class="auth-tabs" role="tablist" aria-label="Вход или регистрация">
+            <button type="button" class="auth-tab is-active" id="tabLogin" role="tab" aria-selected="true" aria-controls="panelLogin" data-tab="login">Вход</button>
+            <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="panelRegister" data-tab="register">Регистрация</button>
+          </div>
+
+          <div class="auth-panel" id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+            <h2>Вход в аккаунт</h2>
+            <p class="auth-lead">Введите почту или номер телефона, указанные при регистрации.</p>
+            <div class="form-alert" id="loginAlert" role="status" aria-live="polite"></div>
+            <form class="auth-form" id="loginForm" novalidate>
+              <div class="field" id="loginIdentifierField">
+                <label for="loginIdentifier">Почта или телефон</label>
+                <input type="text" id="loginIdentifier" name="identifier" autocomplete="username" placeholder="player@hardmode.ru">
+                <p class="field-hint">Можно войти как по почте, так и по номеру телефона</p>
+                <p class="field-error" id="loginIdentifierError">Укажите корректную почту или телефон</p>
+              </div>
+              <div class="field" id="loginPasswordField">
+                <label for="loginPassword">Пароль</label>
+                <div class="input-btn-wrap">
+                  <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Не менее 6 символов">
+                  <button type="button" class="input-btn" data-toggle-password="loginPassword">Показать</button>
+                </div>
+                <p class="field-hint">Пароль от 6 символов</p>
+                <p class="field-error" id="loginPasswordError">Пароль должен содержать не менее 6 символов</p>
+              </div>
+              <div class="auth-options">
+                <label class="checkbox-row" for="rememberMe">
+                  <input type="checkbox" id="rememberMe" checked>
+                  <span>Запомнить меня на этом устройстве</span>
+                </label>
+                <a href="#" class="text-link" id="forgotLink">Забыли пароль?</a>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Войти</button>
+            </form>
+            <div class="auth-divider">
+              <span>Ещё нет аккаунта?</span>
+              <button type="button" class="link-btn" data-switch-tab="register">Зарегистрироваться</button>
+            </div>
+            <p class="auth-legal">Продолжая, вы принимаете правила клуба HARDMODE и политику конфиденциальности. Мы не передаём контакты третьим лицам.</p>
+          </div>
+
+          <div class="auth-panel" id="panelRegister" role="tabpanel" aria-labelledby="tabRegister" hidden>
+            <h2>Регистрация</h2>
+            <p class="auth-lead">Аккаунт нужен для бронирования, бонусов и истории посещений.</p>
+            <div class="form-alert" id="registerAlert" role="status" aria-live="polite"></div>
+            <form class="auth-form" id="registerForm" novalidate>
+              <div class="field" id="regNameField">
+                <label for="regName">Имя</label>
+                <input type="text" id="regName" name="name" autocomplete="name" placeholder="Как к вам обращаться">
+                <p class="field-hint">Укажите имя — оно появится в личном кабинете</p>
+                <p class="field-error">Укажите имя (минимум 2 символа)</p>
+              </div>
+              <div class="field" id="regContactField">
+                <label for="regContact">Почта или телефон</label>
+                <input type="text" id="regContact" name="contact" autocomplete="email" placeholder="player@hardmode.ru или +7 999 000-00-00">
+                <p class="field-hint">На этот адрес придёт подтверждение брони</p>
+                <p class="field-error">Укажите корректную почту или телефон</p>
+              </div>
+              <div class="field" id="regPasswordField">
+                <label for="regPassword">Пароль</label>
+                <div class="input-btn-wrap">
+                  <input type="password" id="regPassword" name="password" autocomplete="new-password" placeholder="Минимум 6 символов">
+                  <button type="button" class="input-btn" data-toggle-password="regPassword">Показать</button>
+                </div>
+                <p class="field-hint">Чем длиннее пароль, тем спокойнее за аккаунт</p>
+                <p class="field-error">Пароль должен содержать не менее 6 символов</p>
+              </div>
+              <div class="auth-consent checkbox-row" id="consentWrap">
+                <input type="checkbox" id="regConsent">
+                <label for="regConsent">Согласен с правилами клуба и обработкой персональных данных</label>
+                <span class="field-error">Нужно согласие с правилами клуба</span>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Создать аккаунт</button>
+            </form>
+            <div class="auth-divider">
+              <span>Уже зарегистрированы?</span>
+              <button type="button" class="link-btn" data-switch-tab="login">Войти</button>
+            </div>
+            <p class="auth-legal">Продолжая, вы принимаете правила клуба HARDMODE и политику конфиденциальности. Мы не передаём контакты третьим лицам.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo" aria-label="HARDMODE — на главную">
+            <img src="assets/логотип.png" alt="" aria-hidden="true">
+            <span>HARDMODE</span>
+          </a>
+          <p>Премиальный компьютерный клуб в центре Читы. Четыре игровые зоны, 60 мест и круглосуточная работа для тех, кто играет серьёзно.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="HARDMODE во ВКонтакте">ВКонтакте</a>
+            <a href="#" aria-label="HARDMODE в Telegram">Telegram</a>
+            <a href="#" aria-label="HARDMODE в Discord">Discord</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="tariffs.html">Тарифы и зоны</a></li>
+            <li><a href="booking.html">Бронирование</a></li>
+            <li><a href="auth.html?tab=login">Вход и регистрация</a></li>
+            <li><a href="account.html" data-account-link>Личный кабинет</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Контакты</h4>
+          <ul>
+            <li>г. Чита, ул. Ленина, 128, 2 этаж</li>
+            <li><a href="tel:+73022550410">+7 (3022) 55-04-10</a></li>
+            <li><a href="mailto:hello@hardmode.ru">hello@hardmode.ru</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>График работы</h4>
+          <ul>
+            <li>Круглосуточно, 7 дней в неделю</li>
+            <li>Ночная ставка: 22:00 — 08:00</li>
+            <li>Администратор на смене всегда</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 HARDMODE · Чита. Все права защищены.</span>
+        <span class="footer-legal">Публичная оферта · Политика конфиденциальности</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
